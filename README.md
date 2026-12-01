@@ -29,6 +29,8 @@ The entry and tag router integration tests run against a disposable Postgres in 
 3. Run the suite as often as you like: `npm run test:integration` (migrations are applied automatically and tables are reset between tests)
 4. Remove the container and its data: `npm run test:db:down`
 
+For a single run, `npm run test:integration:docker` does all three steps and removes the container even if tests fail.
+
 `npm test` doesn't include these tests, so it never needs Docker. The suite refuses to run if `DATABASE_URL_TEST` isn't a local database.
 
 ## Learn More
