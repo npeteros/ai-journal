@@ -10,6 +10,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
     // Evals hit the real model; they run separately via `npm run eval`.
-    exclude: [...configDefaults.exclude, '**/*.eval.ts'],
+    // Integration tests need the Docker database; they run via `npm run test:integration`.
+    exclude: [...configDefaults.exclude, '**/*.eval.ts', '**/__tests__/integration/**'],
   },
 })
