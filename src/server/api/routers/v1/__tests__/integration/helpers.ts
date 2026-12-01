@@ -4,10 +4,7 @@ import { createCallerFactory, createTRPCRouter, type TRPCContext } from '@/src/s
 import { entryRouter } from '../../entry'
 import { tagRouter } from '../../tag'
 
-export const TEST_USERS = {
-  A: 'integration-user-a',
-  B: 'integration-user-b',
-} as const
+export { TEST_USERS } from './test-users'
 
 const testRouter = createTRPCRouter({ entry: entryRouter, tag: tagRouter })
 const createCaller = createCallerFactory(testRouter)

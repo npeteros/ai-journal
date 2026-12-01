@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, vi } from 'vitest'
 import prisma from '@/src/lib/prisma'
-import { TEST_USERS } from './helpers'
+import { TEST_USERS } from './test-users'
 
 // Mutations look the session up again (see `isAuthed` in src/server/trpc/init.ts). The fake
 // session is keyed by a header, so callers for different users can be used side by side.
