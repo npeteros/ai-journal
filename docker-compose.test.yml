@@ -1,0 +1,18 @@
+# Disposable Postgres for the integration tests (`npm run test:db:up` / `npm run test:db:down`).
+# Data lives on tmpfs, so nothing persists once the container is removed.
+services:
+  postgres-test:
+    image: postgres:17-alpine
+    ports:
+      - '5433:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: journal_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d journal_test']
+      interval: 2s
+      timeout: 5s
+      retries: 15

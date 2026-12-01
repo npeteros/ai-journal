@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Running integration tests
+
+The entry and tag router integration tests run against a disposable Postgres in Docker, never the Supabase database. You need Docker Desktop (or another Docker engine) running.
+
+1. Copy `DATABASE_URL_TEST` from `.env.example` into your `.env`.
+2. Start the test database: `npm run test:db:up`
+3. Run the suite as often as you like: `npm run test:integration` (migrations are applied automatically and tables are reset between tests)
+4. Remove the container and its data: `npm run test:db:down`
+
+For a single run, `npm run test:integration:docker` does all three steps and removes the container even if tests fail.
+
+`npm test` doesn't include these tests, so it never needs Docker. The suite refuses to run if `DATABASE_URL_TEST` isn't a local database.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
